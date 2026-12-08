@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt
+      - name: Check formatting
+        run: cargo +1.99.1 fmt --check
+      - name: Test middleware and build Laravel example
+        run: cargo +1.99.1 test --locked --all-targets
