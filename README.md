@@ -6,7 +6,7 @@ Choose a supported response language from the request's `Accept-Language` header
 
 ```toml
 [dependencies]
-laravel-locale-negotiation = { git = "https://github.com/byteminus/laravel-locale-negotiation", tag = "v0.1.0" }
+laravel-locale-negotiation = { git = "https://github.com/byteminus/laravel-locale-negotiation", tag = "v1.0.0" }
 ```
 
 Add the middleware to your Laravel Rust application builder and extract the locale in your handlers.
